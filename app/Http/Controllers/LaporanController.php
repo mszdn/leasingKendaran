@@ -28,7 +28,6 @@ class LaporanController extends Controller
         return view('admin.Laporan', compact('laporan', 'totalPendapatan', 'totalTunggakan', 'periode'));
     }
 
-
     public function generateForm()
     {
         return view('admin.laporan');

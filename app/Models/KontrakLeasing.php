@@ -1,9 +1,6 @@
 <?php
-
 namespace App\Models;
-
 use Illuminate\Database\Eloquent\Model;
-
 class KontrakLeasing extends Model
 {
     protected $table = 'kontrak_leasing';
@@ -30,17 +27,14 @@ class KontrakLeasing extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
-
     public function pelanggan()
     {
         return $this->belongsTo(Pelanggan::class, 'pelanggan_id', 'pelanggan_id');
     }
-
     public function kendaraan()
     {
         return $this->belongsTo(Kendaraan::class, 'kendaraan_id');
     }
-
     public function angsuran()
     {
         return $this->hasMany(Angsuran::class, 'kontrak_id', 'kontrak_id');

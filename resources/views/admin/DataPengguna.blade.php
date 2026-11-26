@@ -9,20 +9,19 @@
 
         <!-- Card -->
         <div class="card shadow-sm">
-            <div class="card-header d-flex justify-content-between align-items-center">
+            <div class="card-header d-flex justify-content-between align-items-start flex-wrap gap-3">
                 <div>
                     <h5 class="card-title mb-0">Data Pengguna</h5>
                     <small class="text-muted">Kelola pengguna sistem dan peran mereka</small>
                 </div>
 
                 <!-- Button trigger modal -->
-                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalTambah">
+                <button class="btn btn-primary flex-shrink-0" data-bs-toggle="modal" data-bs-target="#modalTambah">
                     <i class="bi bi-plus-circle me-2"></i> Tambah Pengguna
                 </button>
             </div>
 
             <div class="card-body">
-
                 <!-- Table -->
                 <div class="table-responsive">
                     <table class="table align-middle">
@@ -35,9 +34,7 @@
                                 <th class="text-end">Aksi</th>
                             </tr>
                         </thead>
-
                         <tbody>
-
                             @foreach ($users as $u)
                                 <tr>
                                     <td>{{ $u->nama_lengkap ?? '-' }}</td>
@@ -64,14 +61,11 @@
                                     </td>
 
                                     <td class="text-end">
-
-                                        <!-- Edit -->
                                         <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal"
                                             data-bs-target="#modalEdit{{ $u->user_id }}">
                                             <i class="bi bi-pencil"></i>
                                         </button>
 
-                                        <!-- Delete -->
                                         <form action="{{ route('user.destroy', $u->user_id) }}" method="POST" class="d-inline">
                                             @csrf
                                             @method('DELETE')
@@ -85,9 +79,8 @@
 
                                 <!-- MODAL EDIT -->
                                 <div class="modal fade" id="modalEdit{{ $u->user_id }}" tabindex="-1">
-                                    <div class="modal-dialog">
+                                    <div class="modal-dialog modal-dialog-scrollable">
                                         <div class="modal-content">
-
                                             <form action="{{ route('user.update', $u->user_id) }}" method="POST">
                                                 @csrf
                                                 @method('PUT')
@@ -98,7 +91,7 @@
                                                 </div>
 
                                                 <div class="modal-body">
-
+                                                    {{-- ISI TIDAK DIUBAH --}}
                                                     <div class="mb-3">
                                                         <label class="form-label">Nama Lengkap *</label>
                                                         <input type="text" name="nama_lengkap" class="form-control"
@@ -136,7 +129,7 @@
                                                     </div>
 
                                                     <div class="mb-3">
-                                                        <label for="jenis_kelamin" class="form-label">Jenis Kelamin</label>
+                                                        <label class="form-label">Jenis Kelamin</label>
                                                         <select name="jenis_kelamin" class="form-control" required>
                                                             <option value="L" {{ $u->jenis_kelamin == 'L' ? 'selected' : '' }}>
                                                                 Laki-laki</option>
@@ -163,7 +156,6 @@
                                                             <option value="pelanggan" {{ $u->role == 'pelanggan' ? 'selected' : '' }}>Pelanggan</option>
                                                         </select>
                                                     </div>
-
                                                 </div>
 
                                                 <div class="modal-footer">
@@ -173,27 +165,22 @@
                                                 </div>
 
                                             </form>
-
                                         </div>
                                     </div>
                                 </div>
                                 <!-- END MODAL EDIT -->
                             @endforeach
-
                         </tbody>
-
                     </table>
                 </div>
-
             </div>
         </div>
     </div>
 
     <!-- MODAL TAMBAH -->
     <div class="modal fade" id="modalTambah" tabindex="-1">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-
                 <form action="{{ route('user.store') }}" method="POST">
                     @csrf
 
@@ -202,8 +189,8 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
 
-                    <div class="modal-body">
-
+                    <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                        {{-- ISI TIDAK DIUBAH --}}
                         <div class="mb-3">
                             <label class="form-label">Nama Lengkap *</label>
                             <input type="text" name="nama_lengkap" class="form-control" required>
@@ -235,12 +222,11 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="jenis_kelamin" class="form-label">Jenis Kelamin</label>
+                            <label class="form-label">Jenis Kelamin</label>
                             <select name="jenis_kelamin" class="form-control">
                                 <option value="L">Laki-laki</option>
                                 <option value="P">Perempuan</option>
                             </select>
-
                         </div>
 
                         <div class="mb-3">
@@ -257,7 +243,6 @@
                                 <option value="pelanggan">Pelanggan</option>
                             </select>
                         </div>
-
                     </div>
 
                     <div class="modal-footer">
@@ -266,7 +251,6 @@
                     </div>
 
                 </form>
-
             </div>
         </div>
     </div>

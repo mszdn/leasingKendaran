@@ -2,7 +2,7 @@
 
 @section('content')
 
-    <div class="container mt-4">
+    <div class="container-fluid mt-4 px-3 px-md-4">
 
         {{-- Header --}}
         <div class="mb-4">
@@ -10,12 +10,12 @@
             <p class="text-muted">Selamat datang, {{ auth()->user()->username }}!</p>
         </div>
 
-        {{-- Statistik Dinamis --}}
-        <div class="row g-4 mb-4">
+        {{-- Statistik --}}
+        <div class="row g-3 mb-4">
 
             {{-- Total Pelanggan --}}
-            <div class="col-md-3">
-                <div class="card shadow-sm">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between">
                             <span class="text-muted small">Total Pelanggan</span>
@@ -30,8 +30,8 @@
             </div>
 
             {{-- Kontrak Aktif --}}
-            <div class="col-md-3">
-                <div class="card shadow-sm">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between">
                             <span class="text-muted small">Kontrak Aktif</span>
@@ -46,8 +46,8 @@
             </div>
 
             {{-- Pendapatan Bulanan --}}
-            <div class="col-md-3">
-                <div class="card shadow-sm">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between">
                             <span class="text-muted small">Pendapatan Bulanan</span>
@@ -64,8 +64,8 @@
             </div>
 
             {{-- Verifikasi Pending --}}
-            <div class="col-md-3">
-                <div class="card shadow-sm">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card shadow-sm h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between">
                             <span class="text-muted small">Menunggu Verifikasi</span>
@@ -79,7 +79,6 @@
 
         </div>
 
-
         {{-- Tabel Kontrak Terbaru --}}
         <div class="card shadow-sm">
             <div class="card-header">
@@ -89,62 +88,52 @@
 
             <div class="card-body">
 
-                <table class="table table-hover align-middle">
-                    <thead>
-                        <tr>
-                            <th>ID Kontrak</th>
-                            <th>Pelanggan</th>
-                            <th>Kendaraan</th>
-                            <th>Jumlah</th>
-                            <th>Status</th>
-                            <th>Tanggal</th>
-                            <!-- <th class="text-end">Aksi</th> -->
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        @foreach($kontrakTerbaru as $k)
+                {{-- INI KUNCI RESPONSIVE TABEL --}}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
                             <tr>
-                                <td>{{ $k->nomor_kontrak }}</td>
-
-                                <td>{{ $k->pelanggan->nama_lengkap ?? '-' }}</td>
-
-                                <td>
-                                    {{ $k->kendaraan->merk ?? '' }}
-                                    {{ $k->kendaraan->tipe ?? '' }}
-                                </td>
-
-                                <td>Rp {{ number_format($k->total_pembayaran, 0, ',', '.') }}</td>
-
-                                <td>
-                                    @if($k->status_verifikasi === 'pending')
-                                        <span class="badge bg-warning text-dark">Menunggu</span>
-                                    @elseif($k->status_verifikasi === 'approved')
-                                        <span class="badge bg-success">Aktif</span>
-                                    @else
-                                        <span class="badge bg-secondary">Terverifikasi</span>
-                                    @endif
-                                </td>
-
-                                <td>{{ $k->tanggal_mulai }}</td>
-
-                                <!-- <td class="text-end">
-                                    @if($k->status_verifikasi === 'pending')
-                                        <button class="btn btn-sm btn-primary">
-                                            <i class="bi bi-check-circle me-1"></i> Verifikasi
-                                        </button>
-                                    @endif -->
-
-                                    <!-- <button class="btn btn-sm btn-outline-dark">
-                                        <i class="bi bi-eye me-1"></i> Detail
-                                    </button> -->
-                                <!-- </td> -->
+                                <th>ID Kontrak</th>
+                                <th>Pelanggan</th>
+                                <th>Kendaraan</th>
+                                <th>Jumlah</th>
+                                <th>Status</th>
+                                <th>Tanggal</th>
                             </tr>
-                        @endforeach
+                        </thead>
 
-                    </tbody>
-                </table>
+                        <tbody>
+                            @foreach($kontrakTerbaru as $k)
+                                <tr>
+                                    <td>{{ $k->nomor_kontrak }}</td>
+
+                                    <td>{{ $k->pelanggan->nama_lengkap ?? '-' }}</td>
+
+                                    <td>
+                                        {{ $k->kendaraan->merk ?? '' }}
+                                        {{ $k->kendaraan->tipe ?? '' }}
+                                    </td>
+
+                                    <td>
+                                        Rp {{ number_format($k->total_pembayaran, 0, ',', '.') }}
+                                    </td>
+
+                                    <td>
+                                        @if($k->status_verifikasi === 'pending')
+                                            <span class="badge bg-warning text-dark">Menunggu</span>
+                                        @elseif($k->status_verifikasi === 'approved')
+                                            <span class="badge bg-success">Aktif</span>
+                                        @else
+                                            <span class="badge bg-secondary">Terverifikasi</span>
+                                        @endif
+                                    </td>
+
+                                    <td>{{ $k->tanggal_mulai }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
 
             </div>
         </div>

@@ -58,7 +58,6 @@ Route::put('/admin/DataPelanggan/{pelanggan}/update', [PelangganController::clas
 Route::delete('/admin/DataPelanggan/{pelanggan}/delete', [PelangganController::class, 'destroy'])
     ->name('admin.DataPelanggan.delete');
 
-
 Route::get('/admin/DataKendaraan', [KendaraanController::class, 'index'])
     ->name('admin.DataKendaraan');
 
@@ -72,15 +71,12 @@ Route::post('/admin/kontrak/store', [KontrakLeasingController::class, 'store'])-
 Route::put('/admin/kontrak/update/{kontrak}', [KontrakLeasingController::class, 'update'])->name('kontrak.update');
 Route::delete('/admin/kontrak/delete/{kontrak}', [KontrakLeasingController::class, 'destroy'])->name('kontrak.delete');
 
-
-
 Route::get('/admin/Pembayaran', [AngsuranController::class, 'index'])->name('admin.Pembayaran');
 Route::post('/admin/Pembayaran', [AngsuranController::class, 'store'])->name('admin.Pembayaran.store');
 
 Route::get('/admin/Laporan', [LaporanController::class, 'index'])->name('admin.Laporan');
 Route::post('/admin/Laporan/generate', [LaporanController::class, 'generate'])
     ->name('admin.Laporan.generate');
-
 
 Route::get('/profil/profil', [ProfilController::class, 'index'])->name('profil.profil');
 Route::post('/profil/profil/update', [ProfilController::class, 'update'])->name('profil.profil.update');

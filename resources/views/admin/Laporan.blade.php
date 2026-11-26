@@ -84,7 +84,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
 
         <!-- LIST LAPORAN PER PERIODE -->
@@ -108,7 +107,6 @@
                                 <i class="bi bi-bar-chart text-primary"></i>
                                 Laporan #{{ $index + 1 }} – {{ \Carbon\Carbon::parse($l->tanggal_laporan)->format('F Y') }}
                             </h5>
-
                             <div class="row mt-3 g-3">
                                 <div class="col-md-3">
                                     <label class="text-muted small d-flex align-items-center gap-1">
@@ -118,7 +116,6 @@
                                         {{ \Carbon\Carbon::parse($l->tanggal_laporan)->format('d F Y') }}
                                     </div>
                                 </div>
-
                                 <div class="col-md-3">
                                     <label class="text-muted small d-flex align-items-center gap-1">
                                         <i class="bi bi-cash-stack text-success"></i> Pendapatan
@@ -133,7 +130,6 @@
                                         {{ $l->total_pendapatan >= $pendapatanBersih ? 'Naik' : 'Turun' }}
                                     </small>
                                 </div>
-
                                 <div class="col-md-3">
                                     <label class="text-muted small d-flex align-items-center gap-1">
                                         <i class="bi bi-exclamation-circle text-danger"></i> Tunggakan
@@ -145,7 +141,6 @@
                                         {{ number_format($persenTunggakan, 2) }}% dari pendapatan
                                     </small>
                                 </div>
-
                                 <div class="col-md-3">
                                     <label class="text-muted small d-flex align-items-center gap-1">
                                         <i class="bi bi-check-circle text-primary"></i> Pendapatan Bersih
@@ -155,7 +150,6 @@
                                     </div>
                                 </div>
                             </div>
-
                             <!-- Progress Bar -->
                             <div class="mt-3">
                                 <div class="d-flex justify-content-between small mb-1">
@@ -170,9 +164,7 @@
                         </div>
                     </div>
                 </div>
-
             @endforeach
         </div>
-
     </div>
 @endsection
